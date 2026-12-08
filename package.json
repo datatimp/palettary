@@ -1,0 +1,13 @@
+{
+  "name": "palettary",
+  "private": true,
+  "description": "Palettary: free browser tools for designers (palettary.com)",
+  "scripts": {
+    "clean": "rm -rf _site",
+    "build": "npm run clean && eleventy",
+    "start": "npm run clean && eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6"
+  }
+}
