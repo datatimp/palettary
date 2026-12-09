@@ -1,0 +1,281 @@
+/* Pull in common stylesheet */
+@import url("common.css");
+
+/* Device Mockup Styles */
+
+/* Main Layout Wrapper — mobile-first: preview, then controls, then actions last */
+.generator-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "preview"
+        "controls"
+        "actions";
+    gap: 40px;
+    margin-top: 32px;
+    margin-bottom: 64px;
+}
+
+.preview-panel {
+    grid-area: preview;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.controls {
+    grid-area: controls;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.control-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.control-row>label:first-child {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-default-secondary);
+}
+
+.control-help {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--color-text-default-secondary);
+}
+
+/* File pickers: button, then the chosen file's name */
+.file-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+}
+
+.file-row label {
+    cursor: pointer;
+    margin: 0;
+}
+
+.file-name {
+    flex: 1;
+    font-size: 0.85rem;
+    color: var(--color-text-default-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.range-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+}
+
+.range-row input {
+    flex: 1;
+    accent-color: var(--color-brand-primary);
+}
+
+.range-row output {
+    min-width: 3.5em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+}
+
+.button-row {
+    display: flex;
+    gap: 8px;
+}
+
+.check-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.check-option input {
+    accent-color: var(--color-brand-primary);
+    cursor: pointer;
+}
+
+/* What the tool found in the model, in plain words */
+.mockup-status {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border-left: 4px solid var(--color-border-default);
+    background: var(--color-background-default-secondary);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-text-default-primary);
+}
+
+.mockup-status.good {
+    border-left-color: var(--color-background-success-dark);
+}
+
+.mockup-status.warn {
+    border-left-color: var(--color-background-alert-medium);
+}
+
+.mockup-status.bad {
+    border-left-color: var(--color-text-default-primary);
+    font-weight: 500;
+}
+
+/* The 3D preview */
+.mockup-stage {
+    position: relative;
+    height: 380px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 40%, var(--color-background-white), var(--color-background-default-secondary));
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mockup-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.mockup-stage.dragging {
+    border-color: var(--color-brand-primary);
+    box-shadow: 0 0 0 3px var(--color-brand-primary);
+}
+
+.stage-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    color: var(--color-text-default-secondary);
+    pointer-events: none;
+}
+
+.stage-empty[hidden] {
+    display: none;
+}
+
+.stage-hint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-text-default-secondary);
+    text-align: center;
+}
+
+/* Action bar — last in the flow */
+.action-bar {
+    grid-area: actions;
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    width: 100%;
+    flex-direction: column;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-default-body), sans-serif;
+}
+
+.btn-small {
+    padding: 0 12px;
+    height: 36px;
+    font-size: 0.8rem;
+    background: var(--color-background-neutral-light);
+    white-space: nowrap;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-text-default-primary);
+}
+
+.btn-small[hidden] {
+    display: none;
+}
+
+.btn-small.active {
+    background: var(--color-brand-primary);
+    color: var(--color-background-white);
+}
+
+.btn-primary {
+    background-color: var(--color-brand-primary);
+    color: var(--color-background-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:disabled {
+    background-color: var(--color-background-disabled);
+    color: var(--color-text-disabled);
+    box-shadow: none;
+    cursor: default;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-brand-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+@media (min-width: 640px) {
+    .action-bar {
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+    }
+}
+
+@media (min-width: 969px) {
+    .generator-layout {
+        grid-template-columns: 400px 1fr;
+        grid-template-areas:
+            "controls preview"
+            "controls actions";
+        gap: 64px;
+        align-items: start;
+        margin-top: 64px;
+    }
+
+    .controls {
+        position: sticky;
+        top: 120px;
+    }
+
+    .mockup-stage {
+        height: 560px;
+    }
+}

@@ -1,0 +1,87 @@
+---
+layout: base.njk
+permalink: mockup.html
+title: "Device Mockup: Screenshots on 3D Devices | Palettary"
+description: "Put screenshots on a 3D phone or laptop model and download a GLB for Affinity or any 3D app. Nothing is uploaded."
+stylesheet: "src/css/mockup.css"
+# three.js loads on this page only. Keep this version and LIBS in
+# src/js/mockup/preview.js the same.
+importMap:
+  three: "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+scripts:
+  - "src/js/common.js"
+moduleScripts:
+  - "src/js/mockup/main.js"
+---
+        <div class="page-title">Device Mockup</div>
+        <p class="subtitle">Put your screenshot on a 3D phone or laptop model, then download it as a GLB for Affinity
+            or any 3D app and turn it to any angle. Everything happens in your browser; nothing is uploaded.</p>
+
+        <div class="generator-layout">
+            <div class="preview-panel">
+                <div class="mockup-stage" id="stage">
+                    <div class="stage-empty" id="stageEmpty">Drop a .glb model here, or choose one</div>
+                </div>
+                <p class="stage-hint">Drag to turn, scroll to zoom, right-drag to move.</p>
+            </div>
+
+            <div class="controls">
+                <!-- Model -->
+                <div class="control-row">
+                    <label>3D model</label>
+                    <div class="file-row">
+                        <input type="file" id="modelInput" accept=".glb,model/gltf-binary" hidden>
+                        <label for="modelInput" class="btn btn-small">Choose .glb</label>
+                        <span id="modelName" class="file-name">No file chosen</span>
+                    </div>
+                    <p id="modelStatus" class="mockup-status" hidden></p>
+                    <button id="pickBtn" type="button" class="btn btn-small" hidden>Choose the screen</button>
+                </div>
+
+                <!-- Screenshot -->
+                <div class="control-row">
+                    <label>Screenshot</label>
+                    <div class="file-row">
+                        <input type="file" id="shotInput" accept="image/*" hidden>
+                        <label for="shotInput" class="btn btn-small">Choose image</label>
+                        <span id="shotName" class="file-name">No file chosen</span>
+                    </div>
+                    <p id="shotWarning" class="mockup-status warn" hidden></p>
+                </div>
+
+                <!-- Top inset -->
+                <div class="control-row">
+                    <label for="inset">Top inset</label>
+                    <div class="range-row">
+                        <input type="range" id="inset" min="0" max="15" step="0.5" value="6.5">
+                        <output id="insetValue" for="inset">6.5%</output>
+                    </div>
+                    <p class="control-help">Moves the screenshot down so a notch or Dynamic Island doesn't cover it.
+                        Use 0% if your screenshot already has a status bar.</p>
+                </div>
+
+                <!-- Orientation -->
+                <div class="control-row">
+                    <label>Orientation</label>
+                    <div class="button-row">
+                        <button id="rotateBtn" type="button" class="btn btn-small">Rotate 90°</button>
+                        <button id="flipBtn" type="button" class="btn btn-small">Flip</button>
+                    </div>
+                </div>
+
+                <!-- Matte -->
+                <div class="control-row">
+                    <label class="check-option">
+                        <input type="checkbox" id="matte" checked>
+                        Matte screen
+                    </label>
+                    <p class="control-help">Removes the glossy coat that lays a whitish sheen over the screen in
+                        Affinity.</p>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button id="downloadBtn" class="btn btn-primary" disabled>Download GLB</button>
+            </div>
+        </div>

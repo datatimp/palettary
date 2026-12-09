@@ -11,7 +11,10 @@
     stylesheet   the page's own CSS file
     headScripts  (optional) scripts that must load in <head>
     headStyles   (optional) extra stylesheets
+    importMap    (optional) where module imports like "three" come from; placed first
+                 in <head>, because it must come before any module script
     scripts      scripts at the end of <body>, in load order
+    moduleScripts (optional) JavaScript modules, after scripts
 
   New tool? Add its link to the menu below once, and every page gets it.
 #}
@@ -19,6 +22,9 @@
 {%- set pageUrl = "https://palettary.com" + pagePath %}
 
 <head>
+{%- if importMap %}
+    <script type="importmap">{{ { imports: importMap } | dump | safe }}</script>
+{%- endif %}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CN30ZXQHMQ"></script>
 {%- for src in headScripts %}
@@ -87,6 +93,7 @@
                         <a href="halftone.html">Halftone SVG</a>
                         <a href="figthumb.html">Thumbnail Generator</a>
                         <a href="qr.html">QR Code Generator</a>
+                        <a href="mockup.html">Device Mockup</a>
                         <a href="https://www.figma.com/community/file/1599213625577905854/handoff-toolset"
                             target="_blank">Handoff
                             Toolset<svg class="external-link-icon" aria-hidden="true" focusable="false"
@@ -133,6 +140,9 @@
     </main>
 {% for src in scripts %}
     <script src="{{ src }}"></script>
+{%- endfor %}
+{%- for src in moduleScripts %}
+    <script type="module" src="{{ src }}"></script>
 {%- endfor %}
 </body>
 

@@ -1,11 +1,13 @@
 # Palettary Scripts
 
-Utility scripts for managing Palettary palettes.
+Utility scripts for managing Palettary palettes, plus an early prototype of the device
+mockup tool.
 
 ## Scripts Overview
 
 - **import-palette.py** - Import palettes from Figma JSON or CSS files
 - **remove-palette.py** - Remove palettes from the system
+- **swap-screen-v1.1.py** - Early version of the device mockup tool (not kept in parity; see below)
 
 ---
 
@@ -185,3 +187,32 @@ $ python src/assets/scripts/remove-palette.py list
 - **Shows preview** - See exactly what will be removed before deletion
 - **Validation** - Checks if palette exists before attempting removal
 - **Error handling** - Clear error messages if something goes wrong
+
+---
+
+## Swap Screen Script (early version)
+
+> **Early version, not kept in parity.** This is the prototype that proved the screen swap.
+> The device mockup web tool replaced it and is the main version. New features land there
+> only.
+
+Puts a screenshot onto the screen of one specific 3D model, the Sketchfab iPhone 18 Pro Max
+GLB, and saves a new GLB. The screen material name and screen aspect are hard-coded for that
+model.
+
+### Requirements
+
+- Python 3 with Pillow (`pip install pillow`)
+
+### Usage
+
+```bash
+python3 src/assets/scripts/swap-screen-v1.1.py model.glb screenshot.png out.glb [--inset FRACTION] [--glossy]
+```
+
+`--inset` pushes the screenshot down by that fraction of the screen height (default `0.065`,
+about a real iPhone status bar) so the Dynamic Island does not cover the page header. Use
+`--inset 0` for a screenshot that already includes a status bar.
+
+The screen is made matte by default (glossy coat removed) so reflections don't wash out the
+screenshot's colors. `--glossy` keeps the model's original screen finish.
