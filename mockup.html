@@ -15,8 +15,7 @@ moduleScripts:
   - "src/js/mockup/main.js"
 ---
         <div class="page-title">Device Mockup</div>
-        <p class="subtitle">Put your screenshot on a 3D phone or laptop model, then download it as a GLB for Affinity
-            or any 3D app and turn it to any angle. Everything happens in your browser; nothing is uploaded.</p>
+        <p class="subtitle">Load your GLB mockup of choice then select your screenshot to be the new screen. As long as it has a screen as a seperate texture, this app will find it and swap yours in. Everything happens in your browser; nothing is uploaded.</p>
 
         <div class="generator-layout">
             <div class="preview-panel">
@@ -57,8 +56,7 @@ moduleScripts:
                         <input type="range" id="inset" min="0" max="15" step="0.5" value="6.5">
                         <output id="insetValue" for="inset">6.5%</output>
                     </div>
-                    <p class="control-help">Moves the screenshot down so a notch or Dynamic Island doesn't cover it.
-                        Use 0% if your screenshot already has a status bar.</p>
+                    <p class="control-help">Moves the screenshot down so a notch or Dynamic Island doesn't cover it. Use 0% if your screenshot already has a status bar.</p>
                 </div>
 
                 <!-- Orientation -->
@@ -76,8 +74,7 @@ moduleScripts:
                         <input type="checkbox" id="matte" checked>
                         Matte screen
                     </label>
-                    <p class="control-help">Removes the glossy coat that lays a whitish sheen over the screen in
-                        Affinity.</p>
+                    <p class="control-help">Removes the glossy coat that could cause the screen to look washed out.</p>
                 </div>
             </div>
 

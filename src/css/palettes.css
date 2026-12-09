@@ -33,6 +33,10 @@
     margin-bottom: 24px;
 }
 
+.br-mobile {
+    display: none;
+}
+
 .hero-subtitle {
     font-size: 1.5rem;
     color: var(--color-neutral-700);
@@ -622,6 +626,14 @@
         max-width: 375px;
     }
 
+    .br-mobile {
+        display: inline;
+    }
+
+    .br-desktop {
+        display: none;
+    }
+
     #color-palettes {
         scroll-margin-top: 90px;
     }
@@ -659,7 +671,7 @@
     }
 
     .hero-title {
-        font-size: 2.2rem;
+        font-size: 2.6rem;
     }
 
     .hero-subtitle {
